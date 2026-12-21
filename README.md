@@ -1,23 +1,18 @@
 /*
     CINEMADB - HE THONG QUAN LY RAP CHIEU PHIM
     SQL Server / T-SQL
-    Bao gom dung 17 bang theo danh sach yeu cau:
+    Bao gom dung 17 bang:
     RapChieu, PhongChieu, LoaiGhe, Ghe, Phim, SuatChieu,
     GheSuatChieu, KhachHang, NhanVien, HangThanhVien, DatVe,
     Ve, LoaiSanPham, SanPham, ChiTietDatHang, ThanhToan, KhuyenMai.
-
-    Luu y:
-    - Script tao database CinemaDB_17Bang de khong ghi de database CinemaDB cu.
-    - Co the chay toan bo file trong SQL Server Management Studio.
-    - Du lieu mau la du lieu gia lap phuc vu hoc tap/kiem thu.
 */
 
 USE master;
 GO
-IF DB_ID(N'CinemaDB_17Bang') IS NULL
-    CREATE DATABASE CinemaDB_17Bang;
+IF DB_ID(N'CinemaDB') IS NULL
+    CREATE DATABASE CinemaDB;
 GO
-USE CinemaDB_17Bang;
+USE CinemaDB;
 GO
 
 /* Xoa cac bang cu neu chay lai script (theo thu tu phu thuoc) */
@@ -157,7 +152,7 @@ CREATE TABLE dbo.KhachHang (
 );
 GO
 
-/* 9. NHAN VIEN */
+/* 9. NHAN VIEN (Đã tích hợp TenDangNhap, MatKhau, VaiTro) */
 CREATE TABLE dbo.NhanVien (
     MaNV INT IDENTITY(1,1) PRIMARY KEY,
     MaRap INT NOT NULL,
@@ -167,11 +162,15 @@ CREATE TABLE dbo.NhanVien (
     SoDienThoai VARCHAR(15) NOT NULL UNIQUE,
     Email VARCHAR(120) NULL,
     ChucVu NVARCHAR(50) NOT NULL,
+    TenDangNhap VARCHAR(50) NOT NULL UNIQUE,
+    MatKhau VARCHAR(255) NOT NULL,
+    VaiTro NVARCHAR(30) NOT NULL CONSTRAINT DF_NV_VaiTro DEFAULT N'Nhân viên bán hàng',
     NgayVaoLam DATE NOT NULL,
     Luong DECIMAL(14,2) NOT NULL,
     TrangThai BIT NOT NULL CONSTRAINT DF_NV_TrangThai DEFAULT 1,
     CONSTRAINT FK_NV_Rap FOREIGN KEY (MaRap) REFERENCES dbo.RapChieu(MaRap),
-    CONSTRAINT CK_NV_Luong CHECK (Luong >= 0)
+    CONSTRAINT CK_NV_Luong CHECK (Luong >= 0),
+    CONSTRAINT CK_NV_VaiTro CHECK (VaiTro IN (N'Quản lý', N'Nhân viên bán hàng'))
 );
 GO
 
@@ -187,7 +186,7 @@ CREATE TABLE dbo.HangThanhVien (
 );
 GO
 
-/* 11. DAT VE */
+/* 11. DAT VE (Đã tích hợp TongTienSanPham) */
 CREATE TABLE dbo.DatVe (
     MaDatVe INT IDENTITY(1,1) PRIMARY KEY,
     MaKH INT NULL,
@@ -196,13 +195,14 @@ CREATE TABLE dbo.DatVe (
     MaKhuyenMai INT NULL,
     NgayDat DATETIME2(0) NOT NULL CONSTRAINT DF_DatVe_Ngay DEFAULT SYSDATETIME(),
     TongTienVe DECIMAL(14,2) NOT NULL CONSTRAINT DF_DatVe_TienVe DEFAULT 0,
+    TongTienSanPham DECIMAL(14,2) NOT NULL CONSTRAINT DF_DatVe_TienSP DEFAULT 0,
     TienGiam DECIMAL(14,2) NOT NULL CONSTRAINT DF_DatVe_TienGiam DEFAULT 0,
     TongThanhToan DECIMAL(14,2) NOT NULL CONSTRAINT DF_DatVe_Tong DEFAULT 0,
     TrangThai NVARCHAR(20) NOT NULL CONSTRAINT DF_DatVe_TrangThai DEFAULT N'Chờ thanh toán',
     CONSTRAINT FK_DatVe_KH FOREIGN KEY (MaKH) REFERENCES dbo.KhachHang(MaKH),
     CONSTRAINT FK_DatVe_NV FOREIGN KEY (MaNV) REFERENCES dbo.NhanVien(MaNV),
     CONSTRAINT FK_DatVe_Suat FOREIGN KEY (MaSuat) REFERENCES dbo.SuatChieu(MaSuat),
-    CONSTRAINT CK_DatVe_Tien CHECK (TongTienVe >= 0 AND TienGiam >= 0 AND TongThanhToan >= 0),
+    CONSTRAINT CK_DatVe_Tien CHECK (TongTienVe >= 0 AND TongTienSanPham >= 0 AND TienGiam >= 0 AND TongThanhToan >= 0),
     CONSTRAINT CK_DatVe_TrangThai CHECK (TrangThai IN (N'Chờ thanh toán', N'Đã thanh toán', N'Đã hủy'))
 );
 GO
@@ -306,7 +306,7 @@ GO
 /* Rap chieu */
 SET IDENTITY_INSERT dbo.RapChieu ON;
 INSERT dbo.RapChieu (MaRap, TenRap, DiaChi, SoDienThoai, Email, TrangThai) VALUES
-(1, N'CGV Sư Vạn Hành', N'Vạn Hạnh Mall, Quận 10, TP. Hồ Chí Minh', '02838620001', 'svh@cinema.test', 1),
+(1, N'CGV Sư Vạn Hạnh', N'Vạn Hạnh Mall, Quận 10, TP. Hồ Chí Minh', '02838620001', 'svh@cinema.test', 1),
 (2, N'CGV Crescent Mall', N'101 Tôn Dật Tiên, Quận 7, TP. Hồ Chí Minh', '02838620002', 'crescent@cinema.test', 1);
 SET IDENTITY_INSERT dbo.RapChieu OFF;
 GO
@@ -342,9 +342,9 @@ GO
 /* Phim */
 SET IDENTITY_INSERT dbo.Phim ON;
 INSERT dbo.Phim (MaPhim, TenPhim, TheLoai, ThoiLuong, NgayKhoiChieu, NgayKetThuc, DoTuoi, DaoDien, MoTa, TrangThai) VALUES
-(1, N'Lật Mặt 8: Vòng Tay Nắng', N'Tâm lý, gia đình', 135, '2026-05-01', '2026-12-31', N'K', N'Lý Hải', N'Phim gia dinh Việt Nam.', N'Đang chiếu'),
-(2, N'Doraemon: Nobita va vùng đất mới', N'Hoạt hình', 105, '2026-06-01', '2026-12-31', N'P', N'Takumi Doyama', N'Phim họat hình phiêu lưu.', N'Đang chiếu'),
-(3, N'Người Vợ Cuối Cùng', N'Kinh dị', 110, '2026-07-01', '2026-12-31', N'T16', N'Đạo diễn máu', N'Phim kinh dị giả lập.', N'Đang chiếu');
+(1, N'Lật Mặt 8: Vòng Tay Nắng', N'Tâm lý, gia đình', 135, '2026-05-01', '2026-12-31', N'K', N'Lý Hải', N'Phim gia đình Việt Nam.', N'Đang chiếu'),
+(2, N'Doraemon: Nobita và vùng đất mới', N'Hoạt hình', 105, '2026-06-01', '2026-12-31', N'P', N'Takumi Doyama', N'Phim hoạt hình phiêu lưu.', N'Đang chiếu'),
+(3, N'Người Vợ Cuối Cùng', N'Kinh dị', 110, '2026-07-01', '2026-12-31', N'T16', N'Đạo diễn mẫu', N'Phim kinh dị giả lập.', N'Đang chiếu');
 SET IDENTITY_INSERT dbo.Phim OFF;
 GO
 
@@ -377,12 +377,12 @@ INSERT dbo.KhachHang (MaKH, HoTen, NgaySinh, GioiTinh, SoDienThoai, Email, DiaCh
 SET IDENTITY_INSERT dbo.KhachHang OFF;
 GO
 
-/* Nhan vien */
+/* Nhan vien (Kem tai khoan dang nhap & vai tro) */
 SET IDENTITY_INSERT dbo.NhanVien ON;
-INSERT dbo.NhanVien (MaNV, MaRap, HoTen, NgaySinh, GioiTinh, SoDienThoai, Email, ChucVu, NgayVaoLam, Luong, TrangThai) VALUES
-(1, 1, N'Phạm Thanh Tùng', '1995-02-10', N'Nam', '0912000001', 'tung@cinema.test', N'Quản lý', '2022-03-01', 15000000, 1),
-(2, 1, N'Võ Ngọc Mai', '1998-07-25', N'Nữ', '0912000002', 'mai@cinema.test', N'Nhân viên bán hàng', '2023-06-15', 8500000, 1),
-(3, 2, N'Nguyễn Hoàng Long', '1997-12-05', N'Nam', '0912000003', 'long@cinema.test', N'Nhân viên bán hàng', '2024-01-10', 8000000, 1);
+INSERT dbo.NhanVien (MaNV, MaRap, HoTen, NgaySinh, GioiTinh, SoDienThoai, Email, ChucVu, TenDangNhap, MatKhau, VaiTro, NgayVaoLam, Luong, TrangThai) VALUES
+(1, 1, N'Phạm Thanh Tùng', '1995-02-10', N'Nam', '0912000001', 'tung@cinema.test', N'Quản lý', 'admin', 'admin.123', N'Quản lý', '2022-03-01', 15000000, 1),
+(2, 1, N'Võ Ngọc Mai', '1998-07-25', N'Nữ', '0912000002', 'mai@cinema.test', N'Nhân viên bán hàng', 'mai', 'mai.123', N'Nhân viên bán hàng', '2023-06-15', 8500000, 1),
+(3, 2, N'Nguyễn Hoàng Long', '1997-12-05', N'Nam', '0912000003', 'long@cinema.test', N'Nhân viên bán hàng', 'long', 'long.123', N'Nhân viên bán hàng', '2024-01-10', 8000000, 1);
 SET IDENTITY_INSERT dbo.NhanVien OFF;
 GO
 
@@ -390,8 +390,8 @@ GO
 SET IDENTITY_INSERT dbo.LoaiSanPham ON;
 INSERT dbo.LoaiSanPham (MaLoaiSP, TenLoaiSP, MoTa) VALUES
 (1, N'Nước uống', N'Nước đóng chai và nước có gas'),
-(2, N'Bắp rang', N'Các lọai bắp rang'),
-(3, N'Đồ ăn nhanh', N'Xúc xích, snack va thức ăn nhanh'),
+(2, N'Bắp rang', N'Các loại bắp rang'),
+(3, N'Đồ ăn nhanh', N'Xúc xích, snack và thức ăn nhanh'),
 (4, N'Combo', N'Combo bắp và nước');
 SET IDENTITY_INSERT dbo.LoaiSanPham OFF;
 GO
@@ -401,8 +401,8 @@ SET IDENTITY_INSERT dbo.SanPham ON;
 INSERT dbo.SanPham (MaSP, MaLoaiSP, TenSP, DonViTinh, DonGia, SoLuongTon, TrangThai) VALUES
 (1, 1, N'Coca-Cola vừa', N'Ly', 35000, 100, 1),
 (2, 1, N'Nước suối', N'Chai', 20000, 80, 1),
-(3, 2, N'Bắp rang vị bơ', N'Phan', 45000, 70, 1),
-(4, 2, N'Bắp rang vị caramel', N'Phan', 50000, 60, 1),
+(3, 2, N'Bắp rang vị bơ', N'Phần', 45000, 70, 1),
+(4, 2, N'Bắp rang vị caramel', N'Phần', 50000, 60, 1),
 (5, 3, N'Xúc xích', N'Cây', 30000, 50, 1),
 (6, 4, N'Combo bắp nước', N'Combo', 75000, 40, 1);
 SET IDENTITY_INSERT dbo.SanPham OFF;
@@ -426,16 +426,16 @@ JOIN dbo.Ghe g ON g.MaPhong = pc.MaPhong
 JOIN dbo.LoaiGhe lg ON lg.MaLoaiGhe = g.MaLoaiGhe;
 GO
 
-/* Dat ve mau */
+/* Dat ve mau (TongThanhToan = TongTienVe + TongTienSanPham - TienGiam) */
 SET IDENTITY_INSERT dbo.DatVe ON;
-INSERT dbo.DatVe (MaDatVe, MaKH, MaNV, MaSuat, MaKhuyenMai, NgayDat, TongTienVe, TienGiam, TongThanhToan, TrangThai) VALUES
-(1, 1, 2, 1, 1, '2026-12-18T10:15:00', 170000, 17000, 153000, N'Đã thanh toán'),
-(2, 2, 2, 2, NULL, '2026-12-18T11:20:00', 80000, 0, 80000, N'Đã thanh toán'),
-(3, 3, 3, 3, 2, '2026-12-18T14:05:00', 120000, 20000, 100000, N'Đã thanh toán');
+INSERT dbo.DatVe (MaDatVe, MaKH, MaNV, MaSuat, MaKhuyenMai, NgayDat, TongTienVe, TongTienSanPham, TienGiam, TongThanhToan, TrangThai) VALUES
+(1, 1, 2, 1, 1, '2026-12-18T10:15:00', 170000, 115000, 17000, 268000, N'Đã thanh toán'),
+(2, 2, 2, 2, NULL, '2026-12-18T11:20:00', 80000, 75000, 0, 155000, N'Đã thanh toán'),
+(3, 3, 3, 3, 2, '2026-12-18T14:05:00', 120000, 50000, 20000, 150000, N'Đã thanh toán');
 SET IDENTITY_INSERT dbo.DatVe OFF;
 GO
 
-/* Ve mau: ghe A01 va D01 o tung suat */
+/* Ve mau: ghe A01, A02 va D01 o tung suat */
 INSERT dbo.Ve (MaDatVe, MaGheSuat, MaVeCode, GiaVe, TrangThai)
 SELECT 1, gs.MaGheSuat, 'VE0001', gs.GiaVe, N'Đã phát hành'
 FROM dbo.GheSuatChieu gs JOIN dbo.Ghe g ON g.MaGhe = gs.MaGhe
@@ -471,11 +471,11 @@ INSERT dbo.ChiTietDatHang (MaDatVe, MaSP, SoLuong, DonGia) VALUES
 (3, 4, 1, 50000);
 GO
 
-/* Thanh toan */
+/* Thanh toan (Da dong bo theo TongThanhToan cua DatVe) */
 INSERT dbo.ThanhToan (MaDatVe, PhuongThuc, SoTien, ThoiGianThanhToan, MaGiaoDich, TrangThai) VALUES
-(1, N'Tiền mặt', 153000, '2026-12-18T10:17:00', 'TXN-CGV-0001', N'Thành công'),
-(2, N'Ví điện tử', 80000, '2026-12-18T11:22:00', 'TXN-CGV-0002', N'Thành công'),
-(3, N'Thẻ ngân hàng', 100000, '2026-12-18T14:08:00', 'TXN-CGV-0003', N'Thành công');
+(1, N'Tiền mặt', 268000, '2026-12-18T10:17:00', 'TXN-CGV-0001', N'Thành công'),
+(2, N'Ví điện tử', 155000, '2026-12-18T11:22:00', 'TXN-CGV-0002', N'Thành công'),
+(3, N'Thẻ ngân hàng', 150000, '2026-12-18T14:08:00', 'TXN-CGV-0003', N'Thành công');
 GO
 
 /* ======================== KIEM TRA DU LIEU ======================== */
