@@ -111,5 +111,7 @@ namespace CinemaManagement.CinemaManagement.GUI
         {
             lblTime.Text = DateTime.Now.ToString("HH:mm:ss - dd/MM/yyyy");
         }
+
+        
     }
 }

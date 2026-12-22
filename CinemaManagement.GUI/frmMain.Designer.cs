@@ -40,12 +40,12 @@
             this.btnThongKe = new System.Windows.Forms.Button();
             this.pnlContent = new System.Windows.Forms.Panel();
             this.pnlHeading = new System.Windows.Forms.Panel();
+            this.pnlTime = new System.Windows.Forms.Panel();
+            this.lblTime = new System.Windows.Forms.Label();
             this.btnMenu = new System.Windows.Forms.Button();
             this.lblUserName = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
             this.btnDangXuat = new System.Windows.Forms.Button();
-            this.pnlTime = new System.Windows.Forms.Panel();
-            this.lblTime = new System.Windows.Forms.Label();
             this.timerClock = new System.Windows.Forms.Timer(this.components);
             this.pnlSlideBar.SuspendLayout();
             this.pnlHeading.SuspendLayout();
@@ -83,6 +83,7 @@
             this.btnNhanVien.Text = "Nhân viên";
             this.btnNhanVien.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNhanVien.UseVisualStyleBackColor = false;
+            this.btnNhanVien.Click += new System.EventHandler(this.btnNhanVien_Click);
             // 
             // btnKhachHang
             // 
@@ -98,6 +99,7 @@
             this.btnKhachHang.Text = "Khách hàng";
             this.btnKhachHang.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnKhachHang.UseVisualStyleBackColor = false;
+            this.btnKhachHang.Click += new System.EventHandler(this.btnKhachHang_Click);
             // 
             // btnHoaDon
             // 
@@ -113,6 +115,7 @@
             this.btnHoaDon.Text = "Hóa đơn";
             this.btnHoaDon.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnHoaDon.UseVisualStyleBackColor = false;
+            this.btnHoaDon.Click += new System.EventHandler(this.btnHoaDon_Click);
             // 
             // btnLichChieu
             // 
@@ -128,6 +131,7 @@
             this.btnLichChieu.Text = "Lịch chiếu";
             this.btnLichChieu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnLichChieu.UseVisualStyleBackColor = false;
+            this.btnLichChieu.Click += new System.EventHandler(this.btnLichChieu_Click);
             // 
             // btnPhongGhe
             // 
@@ -143,6 +147,7 @@
             this.btnPhongGhe.Text = "Phòng và Ghế";
             this.btnPhongGhe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPhongGhe.UseVisualStyleBackColor = false;
+            this.btnPhongGhe.Click += new System.EventHandler(this.btnPhongGhe_Click);
             // 
             // btnQuanlyPhim
             // 
@@ -158,6 +163,7 @@
             this.btnQuanlyPhim.Text = "Quản lý phim";
             this.btnQuanlyPhim.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnQuanlyPhim.UseVisualStyleBackColor = false;
+            this.btnQuanlyPhim.Click += new System.EventHandler(this.btnQuanlyPhim_Click);
             // 
             // btnBanVe
             // 
@@ -173,6 +179,7 @@
             this.btnBanVe.Text = "Bán Vé";
             this.btnBanVe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnBanVe.UseVisualStyleBackColor = false;
+            this.btnBanVe.Click += new System.EventHandler(this.btnBanVe_Click);
             // 
             // btnThongKe
             // 
@@ -189,6 +196,7 @@
             this.btnThongKe.Text = "Thống kê";
             this.btnThongKe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnThongKe.UseVisualStyleBackColor = false;
+            this.btnThongKe.Click += new System.EventHandler(this.btnThongKe_Click);
             // 
             // pnlContent
             // 
@@ -210,6 +218,27 @@
             this.pnlHeading.Name = "pnlHeading";
             this.pnlHeading.Size = new System.Drawing.Size(1780, 104);
             this.pnlHeading.TabIndex = 3;
+            // 
+            // pnlTime
+            // 
+            this.pnlTime.AutoSize = true;
+            this.pnlTime.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
+            this.pnlTime.Controls.Add(this.lblTime);
+            this.pnlTime.ForeColor = System.Drawing.Color.White;
+            this.pnlTime.Location = new System.Drawing.Point(987, 11);
+            this.pnlTime.Name = "pnlTime";
+            this.pnlTime.Size = new System.Drawing.Size(377, 78);
+            this.pnlTime.TabIndex = 3;
+            // 
+            // lblTime
+            // 
+            this.lblTime.AutoSize = true;
+            this.lblTime.Location = new System.Drawing.Point(44, 21);
+            this.lblTime.Name = "lblTime";
+            this.lblTime.Size = new System.Drawing.Size(284, 32);
+            this.lblTime.TabIndex = 0;
+            this.lblTime.Text = "hiển thị thời gian thực";
+            this.lblTime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btnMenu
             // 
@@ -258,27 +287,6 @@
             this.btnDangXuat.Text = "Đăng xuất";
             this.btnDangXuat.UseVisualStyleBackColor = true;
             this.btnDangXuat.Click += new System.EventHandler(this.btnDangXuat_Click);
-            // 
-            // pnlTime
-            // 
-            this.pnlTime.AutoSize = true;
-            this.pnlTime.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
-            this.pnlTime.Controls.Add(this.lblTime);
-            this.pnlTime.ForeColor = System.Drawing.Color.White;
-            this.pnlTime.Location = new System.Drawing.Point(987, 11);
-            this.pnlTime.Name = "pnlTime";
-            this.pnlTime.Size = new System.Drawing.Size(377, 78);
-            this.pnlTime.TabIndex = 3;
-            // 
-            // lblTime
-            // 
-            this.lblTime.AutoSize = true;
-            this.lblTime.Location = new System.Drawing.Point(44, 21);
-            this.lblTime.Name = "lblTime";
-            this.lblTime.Size = new System.Drawing.Size(284, 32);
-            this.lblTime.TabIndex = 0;
-            this.lblTime.Text = "hiển thị thời gian thực";
-            this.lblTime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // timerClock
             // 
