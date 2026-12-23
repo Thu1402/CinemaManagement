@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "tJMaMTUcg+M=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\pt9ng\\source\\repos\\CinemaManagement.BLL\\CinemaManagement.BLL.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\pt9ng\\.nuget\\packages\\entityframework\\6.4.4\\entityframework.6.4.4.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,16 @@
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\obj\Debug\net48\CinemaManagement.BLL.csproj.AssemblyReference.cache
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\obj\Debug\net48\CinemaManagement.BLL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\obj\Debug\net48\CinemaManagement.BLL.AssemblyInfoInputs.cache
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\obj\Debug\net48\CinemaManagement.BLL.AssemblyInfo.cs
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\obj\Debug\net48\CinemaManagement.BLL.csproj.CoreCompileInputs.cache
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\bin\Debug\net48\CinemaManagement.BLL.dll
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\bin\Debug\net48\CinemaManagement.BLL.pdb
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\bin\Debug\net48\EntityFramework.SqlServer.dll
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\bin\Debug\net48\EntityFramework.dll
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\bin\Debug\net48\CinemaManagement.DAL.dll
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\bin\Debug\net48\CinemaManagement.DTO.dll
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\bin\Debug\net48\CinemaManagement.DAL.pdb
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\bin\Debug\net48\CinemaManagement.DTO.pdb
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\obj\Debug\net48\CinemaMa.4A3853DF.Up2Date
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\obj\Debug\net48\CinemaManagement.BLL.dll
+C:\Users\pt9ng\source\repos\CinemaManagement.BLL\obj\Debug\net48\CinemaManagement.BLL.pdb
