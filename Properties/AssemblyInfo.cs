@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("CinemaManagement")]
+[assembly: AssemblyTitle("Cinema3")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("CinemaManagement")]
-[assembly: AssemblyCopyright("Copyright ©  2026")]
+[assembly: AssemblyCompany("21AK22.COM & HIENPC.COM")]
+[assembly: AssemblyProduct("Cinema3")]
+[assembly: AssemblyCopyright("Copyright © 21AK22.COM & HIENPC.COM 2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("aafb1722-da30-4ade-b2f9-9925e749b7f2")]
+[assembly: Guid("0bc46d0a-1da1-4159-8e3d-27ed11cbb745")]
 
 // Version information for an assembly consists of the following four values:
 //

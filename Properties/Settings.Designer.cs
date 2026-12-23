@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace CinemaManagement.Properties
+namespace Cinema3.Properties
 {
 
 
