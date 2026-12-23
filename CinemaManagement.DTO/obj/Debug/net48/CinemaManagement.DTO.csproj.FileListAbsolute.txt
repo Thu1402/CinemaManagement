@@ -1,0 +1,9 @@
+C:\Users\pt9ng\source\repos\CinemaManagement.DTO\obj\Debug\net48\CinemaManagement.DTO.csproj.AssemblyReference.cache
+C:\Users\pt9ng\source\repos\CinemaManagement.DTO\obj\Debug\net48\CinemaManagement.DTO.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pt9ng\source\repos\CinemaManagement.DTO\obj\Debug\net48\CinemaManagement.DTO.AssemblyInfoInputs.cache
+C:\Users\pt9ng\source\repos\CinemaManagement.DTO\obj\Debug\net48\CinemaManagement.DTO.AssemblyInfo.cs
+C:\Users\pt9ng\source\repos\CinemaManagement.DTO\obj\Debug\net48\CinemaManagement.DTO.csproj.CoreCompileInputs.cache
+C:\Users\pt9ng\source\repos\CinemaManagement.DTO\bin\Debug\net48\CinemaManagement.DTO.dll
+C:\Users\pt9ng\source\repos\CinemaManagement.DTO\bin\Debug\net48\CinemaManagement.DTO.pdb
+C:\Users\pt9ng\source\repos\CinemaManagement.DTO\obj\Debug\net48\CinemaManagement.DTO.dll
+C:\Users\pt9ng\source\repos\CinemaManagement.DTO\obj\Debug\net48\CinemaManagement.DTO.pdb
