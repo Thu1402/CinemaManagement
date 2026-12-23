@@ -1,4 +1,4 @@
-﻿namespace CinemaManagement
+namespace CinemaManagement
 {
     partial class frmLogin
     {
@@ -28,8 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.picCinema = new System.Windows.Forms.PictureBox();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
             this.cbxVaiTro = new System.Windows.Forms.ComboBox();
@@ -43,31 +41,15 @@
             this.panel3 = new System.Windows.Forms.Panel();
             this.txtUserName = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picCinema)).BeginInit();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.picCinema = new System.Windows.Forms.PictureBox();
             this.panel2.SuspendLayout();
             this.panel5.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
+            this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picCinema)).BeginInit();
             this.SuspendLayout();
-            // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.picCinema);
-            this.panel1.Location = new System.Drawing.Point(12, 21);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(726, 576);
-            this.panel1.TabIndex = 0;
-            // 
-            // picCinema
-            // 
-            this.picCinema.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.picCinema.Location = new System.Drawing.Point(0, 0);
-            this.picCinema.Name = "picCinema";
-            this.picCinema.Size = new System.Drawing.Size(726, 576);
-            this.picCinema.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picCinema.TabIndex = 0;
-            this.picCinema.TabStop = false;
             // 
             // panel2
             // 
@@ -77,10 +59,10 @@
             this.panel2.Controls.Add(this.btnLogin);
             this.panel2.Controls.Add(this.panel4);
             this.panel2.Controls.Add(this.panel3);
-            this.panel2.Location = new System.Drawing.Point(761, 21);
+            this.panel2.Location = new System.Drawing.Point(777, 103);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(755, 572);
-            this.panel2.TabIndex = 1;
+            this.panel2.TabIndex = 3;
             // 
             // panel5
             // 
@@ -202,24 +184,40 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Tên đăng nhập:";
             // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.picCinema);
+            this.panel1.Location = new System.Drawing.Point(28, 103);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(726, 576);
+            this.panel1.TabIndex = 2;
+            // 
+            // picCinema
+            // 
+            this.picCinema.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.picCinema.BackgroundImage = global::CinemaManagement.Properties.Resources.movie_theater;
+            this.picCinema.Location = new System.Drawing.Point(0, 0);
+            this.picCinema.Name = "picCinema";
+            this.picCinema.Size = new System.Drawing.Size(726, 576);
+            this.picCinema.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picCinema.TabIndex = 0;
+            this.picCinema.TabStop = false;
+            // 
             // frmLogin
             // 
-            this.AcceptButton = this.btnLogin;
             this.AutoScaleDimensions = new System.Drawing.SizeF(16F, 31F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.AutoSize = true;
-            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.CancelButton = this.btnExit;
-            this.ClientSize = new System.Drawing.Size(1545, 628);
+            this.ClientSize = new System.Drawing.Size(1957, 802);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
-            this.MaximizeBox = false;
             this.Name = "frmLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Đăng nhập";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmLogin_FormClosing);
-            this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.picCinema)).EndInit();
+            this.Load += new System.EventHandler(this.frmLogin_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.panel5.ResumeLayout(false);
@@ -228,27 +226,28 @@
             this.panel4.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            this.panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.picCinema)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.ComboBox cbxVaiTro;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Button btnExit;
+        private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.TextBox txtPassWord;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.TextBox txtUserName;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnExit;
-        private System.Windows.Forms.Button btnLogin;
+        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.PictureBox picCinema;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.ComboBox cbxVaiTro;
-        private System.Windows.Forms.Label label4;
     }
 }
-
