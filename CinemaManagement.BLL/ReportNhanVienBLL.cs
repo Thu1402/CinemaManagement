@@ -1,4 +1,4 @@
-﻿using CinemaManagement.CinemaManagement.DAL;
+using CinemaManagement.DAL;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CinemaManagement.CinemaManagement.BLL
+namespace CinemaManagement
 {
     public class ReportNhanVienBLL
     {
@@ -15,6 +15,11 @@ namespace CinemaManagement.CinemaManagement.BLL
         public DataTable GetDanhSachNhanVien()
         {
             return reportNhanVienDAL.GetReportNhanVien();
+        }
+
+        public DataTable GetDanhSachNhanVien(int? maRap)
+        {
+            return reportNhanVienDAL.GetReportNhanVien(maRap);
         }
         public int DemTongNhanvien(DataTable dt)
         {
